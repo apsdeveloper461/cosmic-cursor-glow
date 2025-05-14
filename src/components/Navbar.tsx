@@ -37,7 +37,7 @@ export default function Navbar() {
     <header className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${scrolled ? 'glass-navbar' : 'bg-transparent'}`}>
       <div className="container mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
         <a href="/" className="flex items-center space-x-2 group">
-          <span className="font-bold text-2xl bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent transition-all duration-300 group-hover:scale-105">Portfolio</span>
+          <span className="font-bold text-2xl text-primary transition-all duration-300 group-hover:scale-105">Portfolio</span>
         </a>
 
         {/* Desktop Navigation */}
@@ -52,7 +52,7 @@ export default function Navbar() {
             </a>
           ))}
           <ThemeToggle />
-          <Button className="bg-primary hover:bg-primary/90 animate-shimmer">Hire Me</Button>
+          <Button className="bg-primary hover:bg-primary/90 button-pulse">Hire Me</Button>
         </nav>
 
         {/* Mobile Navigation Toggle */}
@@ -110,7 +110,7 @@ export default function Navbar() {
                   {item.name}
                 </a>
               ))}
-              <Button className="mt-4 bg-primary hover:bg-primary/90 animate-fade-in-up" style={{animationDelay: `${navItems.length * 0.1}s`}}>
+              <Button className="mt-4 bg-primary hover:bg-primary/90 animate-fade-in-up button-pulse" style={{animationDelay: `${navItems.length * 0.1}s`}}>
                 Hire Me
               </Button>
             </nav>

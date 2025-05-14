@@ -28,11 +28,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         </div>
         
         <div className="p-5">
-          <h3 className="text-xl font-semibold bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent group-hover:from-purple-400 group-hover:to-primary transition-all duration-300">{project.title}</h3>
+          <h3 className="text-xl font-semibold text-primary transition-all duration-300">{project.title}</h3>
           <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{project.description}</p>
           
           <div className="mt-4 flex flex-wrap gap-2">
@@ -50,7 +50,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           
           <div className="mt-4 flex justify-end">
             <DialogTrigger asChild>
-              <Button variant="secondary" size="sm" className="group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
+              <Button 
+                variant="secondary" 
+                size="sm" 
+                className="group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300 button-bounce"
+              >
                 View Project
               </Button>
             </DialogTrigger>
