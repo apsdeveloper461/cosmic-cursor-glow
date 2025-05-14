@@ -69,17 +69,18 @@ const projects = [
 
 const ProjectsSection: React.FC = () => {
   return (
-    <section id="projects" className="py-16 md:py-24">
-      <div className="container px-4 md:px-6">
-        <div className="mb-12 text-center">
-          <h2 className="text-3xl font-bold">My Projects</h2>
+    <section id="projects" className="py-16 md:py-24 relative overflow-hidden">
+      <div className="absolute inset-0 opacity-10 animated-gradient-bg dark:animated-bg-dark"></div>
+      <div className="container px-4 md:px-6 relative">
+        <div className="mb-12 text-center animate-fade-in-up">
+          <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">My Projects</h2>
           <p className="mt-2 max-w-xl mx-auto text-muted-foreground">
             Showcasing my best work and technical expertise
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
       </div>

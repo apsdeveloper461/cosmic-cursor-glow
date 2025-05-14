@@ -4,7 +4,7 @@ import { Project } from '@/types/project';
 import { DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Badge } from './ui/badge';
 import { Button } from './ui/button';
-import { ArrowLeft, ArrowRight, Github } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Github, ExternalLink } from 'lucide-react';
 import { AspectRatio } from './ui/aspect-ratio';
 import { cn } from '@/lib/utils';
 
@@ -25,16 +25,16 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({ project }) => {
   };
 
   return (
-    <DialogContent className="sm:max-w-3xl">
+    <DialogContent className="sm:max-w-3xl glass-card animate-fade-in border-animated overflow-hidden">
       <DialogHeader>
-        <DialogTitle className="text-2xl">{project.title}</DialogTitle>
+        <DialogTitle className="text-2xl md:text-3xl bg-gradient-to-r from-primary to-purple-400 bg-clip-text text-transparent">{project.title}</DialogTitle>
         <DialogDescription className="text-muted-foreground">
           {project.description}
         </DialogDescription>
       </DialogHeader>
 
       <div className="mt-4">
-        <div className="relative overflow-hidden rounded-md">
+        <div className="relative overflow-hidden rounded-lg">
           <AspectRatio ratio={16 / 9} className="bg-muted">
             {activeMedia && (
               activeMedia.type === 'youtube' ? (
@@ -49,7 +49,7 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({ project }) => {
                 <img 
                   src={activeMedia.url} 
                   alt={`${project.title} preview`}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-all duration-300 hover:scale-105"
                 />
               )
             )}
@@ -61,7 +61,7 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({ project }) => {
                 <button
                   key={index}
                   className={cn(
-                    "h-2 w-2 rounded-full transition-all",
+                    "h-2 w-8 rounded-full transition-all",
                     index === activeMediaIndex 
                       ? "bg-primary" 
                       : "bg-primary/30 hover:bg-primary/50"
@@ -77,7 +77,7 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({ project }) => {
               <Button 
                 variant="secondary" 
                 size="icon" 
-                className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full opacity-70 hover:opacity-100"
+                className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full opacity-70 hover:opacity-100 bg-black/30 hover:bg-black/50 text-white"
                 onClick={handlePrevious}
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -85,7 +85,7 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({ project }) => {
               <Button 
                 variant="secondary" 
                 size="icon" 
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full opacity-70 hover:opacity-100"
+                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full opacity-70 hover:opacity-100 bg-black/30 hover:bg-black/50 text-white"
                 onClick={handleNext}
               >
                 <ArrowRight className="h-4 w-4" />
@@ -96,7 +96,7 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({ project }) => {
 
         <div className="mt-6 flex flex-wrap gap-2">
           {project.technologies.map((tech, index) => (
-            <Badge key={index} variant="secondary">
+            <Badge key={index} variant="secondary" className="shimmer">
               {tech}
             </Badge>
           ))}
@@ -104,14 +104,15 @@ const ProjectDialog: React.FC<ProjectDialogProps> = ({ project }) => {
 
         <div className="mt-8 flex flex-wrap gap-4">
           {project.link && (
-            <Button asChild>
+            <Button asChild className="animate-shimmer">
               <a href={project.link} target="_blank" rel="noopener noreferrer">
+                <ExternalLink className="mr-2 h-4 w-4" />
                 View Live Site
               </a>
             </Button>
           )}
           {project.github && (
-            <Button variant="outline" asChild>
+            <Button variant="outline" asChild className="backdrop-blur-sm hover:bg-primary hover:text-white transition-all duration-300">
               <a href={project.github} target="_blank" rel="noopener noreferrer">
                 <Github className="mr-2 h-4 w-4" />
                 View Source
