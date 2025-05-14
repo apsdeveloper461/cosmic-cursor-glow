@@ -11,6 +11,7 @@ import StatBadge from "@/components/StatBadge";
 import { Button } from "@/components/ui/button";
 import ProjectsSection from "@/components/ProjectsSection";
 import { ThemeProvider } from "@/components/theme-provider";
+import AnimatedBackground from "@/components/AnimatedBackground";
 import { Link } from "react-router-dom";
 
 const Index = () => {
@@ -39,6 +40,7 @@ const Index = () => {
   return (
     <ThemeProvider defaultTheme="dark">
       <div className="min-h-screen font-sans">
+        <AnimatedBackground />
         <CursorEffect />
         <Navbar />
         

@@ -70,7 +70,6 @@ const projects = [
 const ProjectsSection: React.FC = () => {
   return (
     <section id="projects" className="py-16 md:py-24 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10 animated-gradient-bg dark:animated-bg-dark"></div>
       <div className="container px-4 md:px-6 relative">
         <div className="mb-12 text-center animate-fade-in-up">
           <h2 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-purple-500 bg-clip-text text-transparent">My Projects</h2>

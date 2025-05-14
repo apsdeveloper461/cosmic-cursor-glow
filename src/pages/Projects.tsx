@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import ProjectsSection from "@/components/ProjectsSection";
 import { ThemeProvider } from "@/components/theme-provider";
 import CursorEffect from '@/components/CursorEffect';
+import AnimatedBackground from '@/components/AnimatedBackground';
 
 const Projects = () => {
   React.useEffect(() => {
@@ -14,7 +15,7 @@ const Projects = () => {
   return (
     <ThemeProvider defaultTheme="dark">
       <div className="min-h-screen font-sans relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20 animated-gradient-bg dark:animated-bg-dark"></div>
+        <AnimatedBackground />
         <CursorEffect />
         <Navbar />
         <div className="pt-24 relative">
