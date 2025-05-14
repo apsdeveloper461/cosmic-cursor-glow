@@ -9,7 +9,9 @@ import TestimonialCard from "@/components/TestimonialCard";
 import ContactForm from "@/components/ContactForm";
 import StatBadge from "@/components/StatBadge";
 import { Button } from "@/components/ui/button";
+import ProjectsSection from "@/components/ProjectsSection";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Link } from "react-router-dom";
 
 const Index = () => {
   const skillsByRow = [
@@ -85,8 +87,29 @@ const Index = () => {
           </div>
         </section>
 
+        {/* Featured Projects Section */}
+        <section className="py-16 md:py-24 bg-secondary/30 dark:bg-secondary/10">
+          <div className="container px-4 md:px-6">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold">Featured Projects</h2>
+              <p className="text-muted-foreground mt-2 max-w-xl mx-auto">
+                A selection of my most impactful and innovative work
+              </p>
+            </div>
+            
+            {/* Show only featured projects on home page */}
+            <ProjectsSection />
+            
+            <div className="mt-10 text-center">
+              <Button variant="outline" size="lg" asChild>
+                <Link to="/projects">View All Projects</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+
         {/* Services Section */}
-        <section id="services" className="py-16 md:py-24 bg-secondary/30 dark:bg-secondary/10">
+        <section id="services" className="py-16 md:py-24">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold">My Quality Services</h2>
@@ -136,7 +159,7 @@ const Index = () => {
         </section>
 
         {/* Experience & Education Section */}
-        <section id="experience" className="py-16 md:py-24">
+        <section id="experience" className="py-16 md:py-24 bg-secondary/30 dark:bg-secondary/10">
           <div className="container px-4 md:px-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
               <div>
@@ -185,7 +208,7 @@ const Index = () => {
         </section>
 
         {/* Skills Section */}
-        <section id="skills" className="py-16 md:py-24 bg-secondary/30 dark:bg-secondary/10">
+        <section id="skills" className="py-16 md:py-24">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold">My Skills</h2>
@@ -211,7 +234,7 @@ const Index = () => {
         </section>
 
         {/* Testimonials Section */}
-        <section id="testimonials" className="py-16 md:py-24">
+        <section id="testimonials" className="py-16 md:py-24 bg-secondary/30 dark:bg-secondary/10">
           <div className="container px-4 md:px-6">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold">My Client's Stories</h2>
@@ -240,7 +263,7 @@ const Index = () => {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="py-16 md:py-24 bg-secondary/30 dark:bg-secondary/10">
+        <section id="contact" className="py-16 md:py-24">
           <div className="container px-4 md:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               <div>
